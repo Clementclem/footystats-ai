@@ -1,50 +1,201 @@
-# Welcome to your Expo app 👋
+# FootyStats AI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+AI-powered football analysis and prediction mobile app built with React Native, Expo, and TypeScript.
 
-## Get started
+## Overview
 
-1. Install dependencies
+FootyStats AI is a modern football companion app focused on:
 
-   ```bash
-   npm install
-   ```
+* Match analysis
+* AI-style predictions
+* Live fixture insights
+* League standings
+* Team performance trends
+* Premium sports UI experience
 
-2. Start the app
+The app is designed as a football intelligence platform for fans and sports enthusiasts.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+# Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Frontend
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+* React Native
+* Expo
+* TypeScript
+* Expo Router
 
-## Get a fresh project
+## APIs
 
-When you're ready, run:
+* API-Football
+
+## Mobile Tooling
+
+* EAS Build
+* Expo Go
+* React Native Safe Area Context
+
+---
+
+# Features
+
+## Current Features
+
+* Home feed with football predictions
+* Match details screen
+* League standings UI
+* AI prediction engine
+* Pull-to-refresh
+* Premium dark sports UI
+* Match confidence bars
+* Prediction insights
+* Responsive mobile layouts
+* Bottom tab navigation
+
+## Planned Features
+
+* Authentication
+* Push notifications
+* Favorite teams
+* Personalized feeds
+* Live match tracking
+* AI prediction improvements
+* Analytics dashboard
+* AdMob monetization
+* Social sharing
+* Match reminders
+
+---
+
+# Project Structure
 
 ```bash
-npm run reset-project
+app/
+components/
+constants/
+data/
+services/
+utils/
+assets/
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+# Installation
 
-To learn more about developing your project with Expo, look at the following resources:
+## Clone Repository
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+git clone https://github.com/YOUR_USERNAME/footystats-ai.git
+```
 
-## Join the community
+## Open Project
 
-Join our community of developers creating universal apps.
+```bash
+cd footystats-ai
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Start Expo
+
+```bash
+npx expo start
+```
+
+---
+
+# Environment Setup
+
+Create a `.env` file:
+
+```env
+EXPO_PUBLIC_API_KEY=YOUR_API_KEY
+```
+
+---
+
+# Running on Device
+
+## iPhone
+
+* Install Expo Go
+* Scan QR code
+
+## Android
+
+```bash
+npx expo run:android
+```
+
+---
+
+# EAS Build
+
+## Configure EAS
+
+```bash
+eas build:configure
+```
+
+## Android Build
+
+```bash
+eas build --platform android
+```
+
+---
+
+# GitHub Setup
+
+## Initialize Git
+
+```bash
+git init
+```
+
+## First Commit
+
+```bash
+git add .
+git commit -m "Initial commit"
+```
+
+## Push to GitHub
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/footystats-ai.git
+git branch -M main
+git push -u origin main
+```
+
+---
+
+# Play Store Notes
+
+The app is positioned as:
+
+* Football analytics
+* Match insights
+* AI-powered sports analysis
+* Entertainment and fan engagement
+
+Not gambling or betting advice.
+
+---
+
+# Disclaimer
+
+Predictions are generated for football analysis and entertainment purposes only.
+They should not be considered betting advice or guarantees.
+
+---
+
+# Author
+
+Built by Clem.
