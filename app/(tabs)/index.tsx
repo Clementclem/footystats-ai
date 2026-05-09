@@ -1,98 +1,125 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+const API_KEY = "d94e3fd39085b7906c96de61473222b4";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const BASE_URL = "https://v3.football.api-sports.io";
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+export type Fixture = {
+  id: string;
+  league: string;
+  homeTeam: string;
+  awayTeam: string;
+  homeLogo: string;
+  awayLogo: string;
+  time: string;
+  prediction: string;
+  confidence: number;
+};
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+export async function getFixtures(): Promise<Fixture[]> {
+  try {
+    const today = new Date().toISOString().split("T")[0];
+
+    const response = await fetch(
+      `${BASE_URL}/fixtures?date=${today}`,
+      {
+        method: "GET",
+        headers: {
+          "x-apisports-key": API_KEY,
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    console.log("FIXTURES RESPONSE:", data);
+
+    if (!data.response || !Array.isArray(data.response)) {
+      return [];
+    }
+
+    return data.response.map((item: any) => {
+      const predictionData = generatePrediction(
+        item.teams.home.name,
+        item.teams.away.name
+      );
+
+      return {
+        id: String(item.fixture.id),
+
+        league: item.league.name,
+
+        homeTeam: item.teams.home.name,
+        awayTeam: item.teams.away.name,
+
+        homeLogo: item.teams.home.logo,
+        awayLogo: item.teams.away.logo,
+
+        time: new Date(item.fixture.date).toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+
+        prediction: predictionData.prediction,
+
+        confidence: predictionData.confidence,
+      };
+    });
+  } catch (error) {
+    console.log("API ERROR:", error);
+    return [];
+  }
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+export async function getFixtureById(id: string) {
+  try {
+    const response = await fetch(
+      `${BASE_URL}/fixtures?id=${id}`,
+      {
+        method: "GET",
+        headers: {
+          "x-apisports-key": API_KEY,
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    if (!data.response || !data.response[0]) {
+      return null;
+    }
+
+    const item = data.response[0];
+
+    const predictionData = generatePrediction(
+      item.teams.home.name,
+      item.teams.away.name
+    );
+
+    return {
+      id: String(item.fixture.id),
+
+      league: item.league.name,
+
+      homeTeam: item.teams.home.name,
+      awayTeam: item.teams.away.name,
+
+      homeLogo: item.teams.home.logo,
+      awayLogo: item.teams.away.logo,
+
+      time: new Date(item.fixture.date).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+
+      venue: item.fixture.venue.name,
+
+      status: item.fixture.status.short,
+
+      prediction: predictionData.prediction,
+
+      confidence: predictionData.confidence,
+    };
+  } catch (error) {
+    console.log("FIXTURE DETAIL ERROR:", error);
+    return null;
+  }
+}
